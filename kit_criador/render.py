@@ -188,13 +188,15 @@ def render_plano(plano_path: Path, saida: Path, receita: dict, crf: int = 20, ma
             log(f"  parte {i + 1}/{len(clipes)}: {c.arquivo.name} {c.ini:.1f}–{c.fim:.1f} s "
                 f"({len(c.intervalos)} intervalos, {dur:.1f} s)")
             renderiza_parte(c, destino, w, h, fps, crf)
-        lista.append(destino)
+        lista.append((destino, dur))
         t += dur
 
     if capitulos:
         capitulos[0][0] = 0.0       # o primeiro capítulo cobre gancho e vinheta
     lista_txt = partes_dir / "lista.txt"
-    lista_txt.write_text("".join(f"file '{p.as_posix()}'\n" for p in lista), encoding="utf-8")
+    # outpoint = duração exata de cada parte. Sem ele, o concat do ffmpeg 6.x posiciona a parte seguinte pela
+    # duração do contêiner, que pode ser maior que o conteúdo, e abre um buraco entre as partes.
+    lista_txt.write_text("".join(f"file '{p.as_posix()}'\noutpoint {d:.6f}\n" for p, d in lista), encoding="utf-8")
     log("  juntando as partes e nivelando o áudio...")
     tmp = saida.with_suffix(".tmp.mp4")
     midia.roda(["-y", "-f", "concat", "-safe", "0", "-i", str(lista_txt), "-map", "0:v", "-map", "0:a",
