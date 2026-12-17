@@ -1,0 +1,13 @@
+{
+  "name": "kit-criador",
+  "owner": {
+    "name": "kit-criador"
+  },
+  "plugins": [
+    {
+      "name": "kit-criador",
+      "source": "./",
+      "description": "Perfil do criador + skills de planejar, gravar, editar e publicar conteúdo."
+    }
+  ]
+}

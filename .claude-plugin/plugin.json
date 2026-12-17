@@ -1,0 +1,7 @@
+{
+  "name": "kit-criador",
+  "version": "0.1.0",
+  "description": "Kit de produção para criadores de conteúdo: define o perfil do criador e guia planejamento, gravação, edição e publicação, com medidas técnicas e confirmação antes de qualquer ação pública.",
+  "license": "MIT",
+  "keywords": ["criador", "conteudo", "youtube", "podcast", "edicao", "video", "ffmpeg"]
+}

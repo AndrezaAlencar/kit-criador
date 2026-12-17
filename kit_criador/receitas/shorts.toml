@@ -1,0 +1,75 @@
+# Receita: vídeo curto vertical (Shorts, Reels, TikTok). Serve sozinha ou como derivado de outra receita.
+
+id = "shorts"
+nome = "Vídeo curto vertical"
+descricao = "Corte vertical de até 60 s com gancho no primeiro segundo e legenda queimada."
+para_quem = "Quem quer começar pelo formato curto, ou divulgar um vídeo longo com cortes."
+
+[formato]
+orientacao = "vertical"
+largura = 1080
+altura = 1920
+fps = 30
+duracao_min_s = 5
+duracao_max_s = 60         # Short com mais de 1 min e qualquer reivindicação de direitos é bloqueado
+duracao_atencao_s = 180    # limite da plataforma
+
+[audio]
+lufs_alvo = -14.0
+lufs_tolerancia = 2.0
+lufs_atencao = 2.0
+pico_max_dbtp = -1.0
+lra_max = 12.0
+lra_atencao = 15.0
+silencio_db = -50.0
+silencio_max_s = 1.0       # no curto, qualquer pausa longa custa a atenção
+dessincronia_max_ms = 100
+
+[edicao]
+pausa_longa_s = 0.6
+pausa_vira_s = 0.2
+legenda = "queimada"       # o público assiste sem som
+legenda_fora_da_base = 0.25   # legenda fora dos 25% de baixo, onde ficam os botões
+rosto_no_terco_central = true
+capitulos = false
+
+[legenda]
+max_linhas = 2
+max_caracteres = 24
+fala_min_s = 0.3
+fala_max_s = 3.0
+
+[captacao]
+pico_max_dbfs = -6.0
+pico_falha_dbfs = -1.0
+lufs_min = -20.0
+lufs_max = -16.0
+lufs_atencao_min = -24.0
+lufs_atencao_max = -14.0
+ruido_max_db = -55.0
+ruido_falha_db = -48.0
+brilho_min = 100
+brilho_max = 180
+variacao_brilho_max = 10
+variacao_brilho_falha = 20
+
+[etapas]
+planejar = [
+  "Uma ideia por vídeo; escreva a primeira frase (o gancho) antes de tudo.",
+  "Roteiro de 3 partes: gancho (1–2 s), desenvolvimento, final que emenda no começo.",
+]
+gravar = [
+  "Celular na vertical, rosto no terço de cima, olhando para a lente.",
+  "Luz de frente (janela ou luz suave), nunca atrás de você.",
+  "Microfone perto da boca; teste de 10 s medido antes.",
+]
+editar = [
+  "Corte tudo antes da primeira palavra do gancho.",
+  "Legenda queimada, poucas palavras por vez, fora da faixa de baixo.",
+  "Sem música comercial nem trecho de TV.",
+]
+publicar = [
+  "Título de até 60 caracteres com a frase mais forte; 2–3 hashtags.",
+  "Se for corte de um vídeo longo: vincule o vídeo relacionado (no Studio).",
+  "1 por dia, no horário em que seu público está online.",
+]

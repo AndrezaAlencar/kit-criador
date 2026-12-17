@@ -1,0 +1,81 @@
+# Receita: uma pessoa falando para a câmera (vlog, tutorial, aula, review, opinião).
+
+id = "video_falado"
+nome = "Vídeo falado (vlog, tutorial, aula)"
+descricao = "Uma pessoa falando para a câmera, com cortes secos, inserts opcionais e capítulos."
+para_quem = "Quem está começando sozinho, com celular ou webcam."
+
+[formato]
+orientacao = "horizontal"
+largura = 1920
+altura = 1080
+fps = 30
+duracao_min_s = 120
+duracao_max_s = 3600
+
+[audio]
+lufs_alvo = -14.0
+lufs_tolerancia = 1.0
+lufs_atencao = 2.0
+pico_max_dbtp = -1.0
+lra_max = 9.0
+lra_atencao = 12.0
+silencio_db = -50.0
+silencio_max_s = 1.5
+dessincronia_max_ms = 100
+
+[edicao]
+pausa_longa_s = 0.8        # corte seco: ritmo mais rápido que conversa
+pausa_vira_s = 0.25
+legenda = "srt"
+capitulos = true
+
+[legenda]
+max_linhas = 2
+max_caracteres = 42
+fala_min_s = 0.5
+fala_max_s = 7.0
+
+[capitulos]
+minimo = 3
+duracao_min_s = 10
+
+[captacao]
+pico_max_dbfs = -6.0
+pico_falha_dbfs = -1.0
+lufs_min = -20.0
+lufs_max = -16.0
+lufs_atencao_min = -24.0
+lufs_atencao_max = -14.0
+ruido_max_db = -55.0
+ruido_falha_db = -48.0
+brilho_min = 100
+brilho_max = 180
+variacao_brilho_max = 10
+variacao_brilho_falha = 20
+
+[derivados.shorts]
+receita = "shorts"
+quantidade = [1, 3]
+
+[etapas]
+planejar = [
+  "Promessa do vídeo em 1 frase: o que a pessoa sabe ou consegue fazer ao final.",
+  "Roteiro em tópicos (não texto corrido): gancho, contexto, 3–5 partes, fechamento com chamada.",
+  "Liste os inserts (tela, objeto, imagem) que precisam ser gravados à parte.",
+]
+gravar = [
+  "Lente na altura dos olhos; olhar para a lente, não para a tela.",
+  "Luz de frente ou a 45°; fundo arrumado e com profundidade.",
+  "Errou? Pare, respire e repita a frase inteira: o corte fica limpo.",
+  "Grave os inserts logo em seguida, com a mesma luz.",
+]
+editar = [
+  "Cortar erros e repetições (fica a última tentativa).",
+  "Pausas encurtadas; nada antes do gancho.",
+  "Capítulos por parte do roteiro; legenda revisada.",
+]
+publicar = [
+  "Título com a promessa e a palavra que alguém buscaria.",
+  "Descrição: 2 linhas com a promessa, tópicos, capítulos, links citados.",
+]

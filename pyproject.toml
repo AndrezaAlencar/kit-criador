@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kit-criador"
+version = "0.1.0"
+description = "CLI do kit-criador: perfil, receitas, controle de qualidade e publicação para criadores de conteúdo."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+# Nível 2: publicação e métricas pela API oficial do YouTube.
+youtube = [
+  "google-api-python-client>=2.150",
+  "google-auth-oauthlib>=1.2",
+  "google-auth-httplib2>=0.2",
+]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+criador = "kit_criador.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["kit_criador*"]
+
+[tool.setuptools.package-data]
+kit_criador = ["receitas/*.toml"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["B905"]   # zip(a, a[1:]) é intencionalmente de tamanhos diferentes
+
+[tool.ruff.lint.isort]
+known-first-party = ["kit_criador", "conftest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

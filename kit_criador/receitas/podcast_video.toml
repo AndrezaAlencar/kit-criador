@@ -1,0 +1,92 @@
+# Receita: podcast em vídeo (conversa de 2 a 4 pessoas, câmera fixa, episódio longo).
+# Os limites técnicos vieram de um podcast real produzido com este fluxo e conferido episódio a episódio.
+# Para ajustar só para você, copie as chaves que quer mudar para <CRIADOR_HOME>/receitas/podcast_video.toml.
+
+id = "podcast_video"
+nome = "Podcast em vídeo"
+descricao = "Conversa gravada com câmera fixa, publicada como episódio longo com capítulos, mais cortes verticais."
+para_quem = "Duplas, trios ou bancadas que conversam sobre um tema toda semana."
+
+[formato]
+orientacao = "horizontal"
+largura = 1920
+altura = 1080
+fps = 30
+duracao_min_s = 900        # 15 min
+duracao_max_s = 7200       # 2 h
+
+[audio]
+lufs_alvo = -14.0          # referência de volume do YouTube
+lufs_tolerancia = 1.0      # OK dentro de ±1
+lufs_atencao = 2.0         # ATENÇÃO até ±2, FALHA fora
+pico_max_dbtp = -1.0       # a conversão do YouTube distorce picos acima disso
+lra_max = 9.0              # faixa de loudness: acima disso o ouvinte mexe no volume
+lra_atencao = 12.0
+silencio_db = -50.0
+silencio_max_s = 2.5       # pausa morta derruba a retenção
+dessincronia_max_ms = 100
+
+[edicao]
+pausa_longa_s = 1.2        # pausas maiores que isso...
+pausa_vira_s = 0.35        # ...viram isso
+nivelar_vozes = true       # aproxima o volume de quem fala baixo e de quem fala alto
+legenda = "srt"          # arquivo enviado à plataforma (não queimada)
+capitulos = true
+gancho_abertura_s = [20, 40]   # opcional: repete o trecho mais forte antes da vinheta
+faixa_nome_altura_min = 0.034  # maiúscula >= 3,4% da altura: legível na TV
+
+[legenda]
+max_linhas = 2
+max_caracteres = 42
+fala_min_s = 0.5
+fala_max_s = 8.0
+
+[capitulos]
+minimo = 3
+duracao_min_s = 10
+
+[captacao]
+# Limites do bruto, medidos com `criador qc <bruto> --bruto`.
+pico_max_dbfs = -6.0       # folga para risada e grito
+pico_falha_dbfs = -1.0
+lufs_min = -20.0
+lufs_max = -16.0
+lufs_atencao_min = -24.0
+lufs_atencao_max = -14.0
+ruido_max_db = -55.0       # piso de ruído (p5 do RMS)
+ruido_falha_db = -48.0
+brilho_min = 100           # brilho médio do quadro (0–255)
+brilho_max = 180
+variacao_brilho_max = 10   # exposição "respirando" = modo automático
+variacao_brilho_falha = 20
+
+[derivados.shorts]
+receita = "shorts"
+quantidade = [3, 5]
+
+[etapas]
+planejar = [
+  "Pauta enxuta: blocos (quadros) na ordem, com tempo-alvo e 1 frase de abertura por bloco.",
+  "Marca para a edição: uma palma dupla antes de cada bloco.",
+  "Se houver convidado com canal no mesmo nicho, anote o canal para convidar como colaborador.",
+]
+gravar = [
+  "Gravação contínua do começo ao fim, sem parar entre blocos.",
+  "Câmera na altura dos olhos de quem está sentado, nivelada, todos no quadro com margem nas pontas.",
+  "Exposição e foco travados (modo manual/pro), estabilização desligada em tripé.",
+  "Um microfone por pessoa; teste de 20 s medido antes do play.",
+  "Nada na frente dos rostos e do peito (garrafas, canecas altas).",
+]
+editar = [
+  "Cortar bastidores no começo e conversa depois da despedida.",
+  "Pausas longas encurtadas; vozes niveladas entre si.",
+  "Faixa de nome na primeira fala de cada pessoa.",
+  "Capítulos a partir dos blocos; legenda revisada com os nomes do perfil.",
+  "3 a 5 cortes verticais com a frase mais forte primeiro.",
+]
+publicar = [
+  "Título com o gancho e os nomes que alguém buscaria nos primeiros ~55 caracteres.",
+  "Descrição: 2 linhas de gancho, resumo por bloco, créditos, capítulos, pergunta, 3–5 hashtags.",
+  "Episódio na playlist com recurso de podcast; cortes em outra playlist.",
+  "Cortes espalhados: 1 por dia nos dias seguintes.",
+]

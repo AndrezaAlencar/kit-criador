@@ -1,0 +1,21 @@
+# Regras padrão do gitleaks + as credenciais que este kit usa.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "google-oauth-client-secret-json"
+description = "client_secret.json do Google (OAuth) commitado"
+regex = '''"client_secret"\s*:\s*"[A-Za-z0-9_\-]{20,}"'''
+keywords = ["client_secret"]
+
+[[rules]]
+id = "google-oauth-refresh-token"
+description = "token.json do Google (refresh token) commitado"
+regex = '''"refresh_token"\s*:\s*"1//[A-Za-z0-9_\-]{20,}"'''
+keywords = ["refresh_token"]
+
+[[rules]]
+id = "chave-privada-ssh"
+description = "Chave privada SSH"
+regex = '''-----BEGIN (OPENSSH|RSA|EC|DSA) PRIVATE KEY-----'''
+keywords = ["PRIVATE KEY"]

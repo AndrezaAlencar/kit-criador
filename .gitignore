@@ -1,0 +1,45 @@
+# --- Segredos: nunca no repositório ---
+client_secret*.json
+token*.json
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+credenciais/
+
+# --- Dados do criador: ficam na pasta de dados (CRIADOR_HOME), não aqui ---
+perfil.toml
+!exemplos/perfil*.toml
+projetos/
+aprendizados.md
+propostas.md
+
+# --- Mídia ---
+*.mp4
+*.mov
+*.mkv
+*.m4a
+*.wav
+*.mp3
+*.aac
+*.jpg
+*.jpeg
+*.png
+!docs/**/*.png
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# --- Cópias de segurança: o Git já guarda o histórico ---
+*.bak
+*.bak-*
+*~

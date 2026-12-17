@@ -1,0 +1,44 @@
+# Exemplo de perfil: uma pessoa começando com celular, vídeos de receitas rápidas.
+# A skill 'comecar' gera este arquivo em <CRIADOR_HOME>/perfil.toml a partir de uma entrevista.
+# Confira com: criador perfil validar
+
+versao = 1
+
+[criador]
+projeto = "Cozinha em 15 Minutos"
+nivel = "iniciante"          # iniciante | intermediario | avancado
+idioma = "pt-BR"
+fuso = "America/Sao_Paulo"
+
+[conteudo]
+receita = "video_falado"     # veja as opções com: criador receitas
+tema = "receitas rápidas para quem trabalha fora"
+publico = "adultos 25-40 que cozinham à noite com pouco tempo"
+duracao_alvo_min = 8
+frequencia = "semanal"       # diaria | semanal | quinzenal | mensal | livre
+derivados = ["shorts"]
+pessoas = ["Ana Souza"]
+assinatura = "Bora pra cozinha?"
+
+[plataformas.youtube]
+ativo = false                # liga no nível 2, depois de configurar a API
+canal = "@cozinhaem15"       # trava: a publicação recusa qualquer outro canal
+categoria = 26               # 26 = Guia e estilo; 22 = Pessoas e blogs; 27 = Educação
+playlist_principal = ""
+
+[equipamento]
+camera = "celular"           # celular | webcam | camera
+audio = "lapela"             # embutido | lapela | usb | interface
+iluminacao = "janela"
+edicao = "automatica"        # automatica | assistida | manual
+
+[referencias]
+canais = ["@exemplo1", "@exemplo2"]
+
+[pautas]
+palavras_chave = ["receita rápida", "jantar fácil", "marmita"]
+fontes = []
+
+# Correções de transcrição: forma certa = [formas erradas que o reconhecimento de fala costuma escrever]
+[nomes]
+"Ana Souza" = ["Ana Sousa"]
