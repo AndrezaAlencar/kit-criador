@@ -22,6 +22,9 @@ def verifica() -> dict:
         ff = True
         midia.ffprobe()
         item("ffmpeg e ffprobe", True, f"{midia.ffmpeg()} (versão {v[0]}.{v[1]})")
+        libass = midia.tem_filtro("ass")
+        item("Legenda queimada nos cortes (libass)", libass,
+             "" if libass else "este ffmpeg veio sem libass: os cortes saem sem legenda. Instale um build completo.")
     except midia.FaltaFerramenta as e:
         item("ffmpeg e ffprobe", False, str(e))
 

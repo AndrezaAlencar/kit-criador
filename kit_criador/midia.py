@@ -38,6 +38,14 @@ def versao_ffmpeg() -> tuple[int, int]:
     return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
 
 
+@lru_cache(maxsize=None)
+def tem_filtro(nome: str) -> bool:
+    """Se o ffmpeg instalado tem um filtro (ex.: 'ass' só existe quando ele foi compilado com libass)."""
+    out = subprocess.run([ffmpeg(), "-hide_banner", "-filters"], capture_output=True, text=True,
+                         encoding="utf-8", errors="replace").stdout
+    return any(len(c := linha.split()) >= 2 and c[1] == nome for linha in out.splitlines())
+
+
 def roda(args: list[str], cwd: str | Path | None = None) -> subprocess.CompletedProcess:
     """Roda o ffmpeg e devolve o processo (stderr em texto). Levanta erro com o fim do log se falhar."""
     p = subprocess.run([ffmpeg(), "-hide_banner", "-nostdin", *args], capture_output=True, text=True,

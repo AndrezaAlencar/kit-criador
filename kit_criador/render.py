@@ -78,10 +78,14 @@ def _expr(intervalos: list[tuple[float, float]], origem: float, eps: float) -> s
 
 def _escala(w: int, h: int) -> str:
     return (f"scale={w}:{h}:force_original_aspect_ratio=decrease:out_color_matrix=bt709:out_range=tv,"
-            f"pad={w}:{h}:(ow-iw)/2:(oh-ih)/2,setsar=1,format=yuv420p")
+            f"pad={w}:{h}:(ow-iw)/2:(oh-ih)/2,setsar=1,format=yuv420p,"
+            "setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv")
 
 
 COR = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"]
+# Grava a marcação bt709 no próprio fluxo H.264. Necessário porque, em ffmpeg 6.x, a cópia sem recodificar
+# (concatenação das partes) perde as cores primárias e a curva de transferência.
+MARCA_COR = ["-bsf:v", "h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1"]
 
 
 def _args_filtro(filtro: str, pasta: Path, nome: str) -> list[str]:
@@ -194,7 +198,7 @@ def render_plano(plano_path: Path, saida: Path, receita: dict, crf: int = 20, ma
     log("  juntando as partes e nivelando o áudio...")
     tmp = saida.with_suffix(".tmp.mp4")
     midia.roda(["-y", "-f", "concat", "-safe", "0", "-i", str(lista_txt), "-map", "0:v", "-map", "0:a",
-                "-c:v", "copy", "-af", filtro_audio_final(receita), "-c:a", "aac", "-b:a", "192k", *COR,
+                "-c:v", "copy", *MARCA_COR, "-af", filtro_audio_final(receita), "-c:a", "aac", "-b:a", "192k", *COR,
                 "-movflags", "+faststart", str(tmp)])
     tmp.replace(saida)
 
@@ -240,8 +244,11 @@ def render_vertical(fonte: Path, ini: float, fim: float, saida: Path, receita: d
     saida.parent.mkdir(parents=True, exist_ok=True)
     trabalho = saida.with_suffix(".partes")
     trabalho.mkdir(exist_ok=True)
-    queimar = ""
-    if palavras and ed.get("legenda") == "queimada":
+    queimar, aviso = "", None
+    if palavras and ed.get("legenda") == "queimada" and not midia.tem_filtro("ass"):
+        aviso = ("este ffmpeg não tem libass: o corte saiu SEM legenda queimada. Instale um ffmpeg completo "
+                 "(docs/instalacao.md) ou queime a legenda no app de edição.")
+    elif palavras and ed.get("legenda") == "queimada":
         bl = legenda.blocos(palavras, lg.get("max_caracteres", 24), lg.get("max_linhas", 2), lg.get("fala_max_s", 3))
         margem = int(H * ed.get("legenda_fora_da_base", 0.25)) + 80
         (trabalho / "legenda.ass").write_text(legenda.ass(bl, W, H, int(H * 0.044), margem), encoding="utf-8")
@@ -254,9 +261,12 @@ def render_vertical(fonte: Path, ini: float, fim: float, saida: Path, receita: d
     tmp = saida.with_suffix(".tmp.mp4").resolve()
     midia.roda(["-y", "-ss", f"{a0:.4f}", "-t", f"{a1 - a0 + 1:.4f}", "-i", str(fonte.resolve()),
                 *_args_filtro(filtro, trabalho, "vertical"), "-map", "[v]", "-map", "[a]",
-                "-c:v", "libx264", "-preset", "medium", "-crf", "20", *COR, "-c:a", "aac", "-b:a", "192k",
+                "-c:v", "libx264", "-preset", "medium", "-crf", "20", *COR, *MARCA_COR, "-c:a", "aac", "-b:a", "192k",
                 "-movflags", "+faststart", str(tmp)], cwd=trabalho)
     tmp.replace(saida)
     shutil.rmtree(trabalho, ignore_errors=True)
-    return {"video": str(saida), "duracao_s": round(sum(b - a for a, b in c.intervalos), 2),
-            "recorte": {"largura": cw, "altura": ch, "x": x, "y": y}, "legenda_queimada": bool(queimar)}
+    out = {"video": str(saida), "duracao_s": round(sum(b - a for a, b in c.intervalos), 2),
+           "recorte": {"largura": cw, "altura": ch, "x": x, "y": y}, "legenda_queimada": bool(queimar)}
+    if aviso:
+        out["aviso"] = aviso
+    return out

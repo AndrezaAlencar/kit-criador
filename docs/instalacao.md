@@ -14,6 +14,10 @@ O nível 0 não precisa de nada além do Claude Code. Para medir, editar e publi
 
 Se o ffmpeg não estiver no PATH, aponte para ele: variável `CRIADOR_FFMPEG` com o caminho do executável.
 
+A legenda queimada dos cortes verticais precisa de um ffmpeg com **libass**. Os builds completos do Windows
+(Gyan) e da maioria das distribuições Linux trazem; a fórmula padrão do Homebrew pode vir sem. O
+`criador doctor` avisa. Sem libass, o corte sai sem legenda (com aviso) em vez de falhar.
+
 ## 3. A CLI do kit
 Com [uv](https://docs.astral.sh/uv/) (recomendado; isola as dependências):
 ```

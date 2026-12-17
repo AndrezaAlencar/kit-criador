@@ -97,7 +97,10 @@ def test_vertical_com_legenda_queimada(projeto):
                                  projeto / "edit" / "bruto.palavras.json", cx=0.3)
     info = midia.resumo(saida)
     assert (info["video"]["largura"], info["video"]["altura"]) == (270, 480)
-    assert out["legenda_queimada"] is True
+    # Sem libass (ex.: ffmpeg do Homebrew), o corte sai sem legenda e com aviso, em vez de quebrar.
+    assert out["legenda_queimada"] is midia.tem_filtro("ass")
+    assert ("aviso" in out) is not midia.tem_filtro("ass")
+    assert info["video"]["cor"] == ["bt709", "bt709", "bt709"]
     assert out["recorte"]["x"] >= 0
 
 
