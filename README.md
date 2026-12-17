@@ -11,6 +11,14 @@ plataforma.
 > Nasceu de um podcast real, produzido semana a semana com este fluxo. Tudo que era específico dele saiu;
 > ficou o método e os limites técnicos que funcionaram.
 
+## Resultado
+
+O episódio mais recente do **Podcast Rotativo**, gravado com celular numa garagem e levado do bruto ao YouTube
+com este fluxo (pauta, teste de captação medido, edição com capítulos e cortes, controle de qualidade e
+publicação):
+
+▶️ [Fortaleza sem CEO e sem técnico: o teto travou o Vojvoda? | Podcast Rotativo #15](https://youtu.be/ojSOurKRQ-c)
+
 ## Como funciona
 
 ```
